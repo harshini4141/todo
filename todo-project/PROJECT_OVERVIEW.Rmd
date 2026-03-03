@@ -1,0 +1,199 @@
+---
+title: "Todo Project - Structure and Feature Summary"
+author: "GitHub Copilot"
+date: "2026-03-02"
+output: html_document
+---
+
+# Project Overview
+
+This document summarizes the current structure and implemented features of the **todo-project** workspace.
+
+---
+
+# 1) Folder Structure
+
+```text
+todo-project/
+├── .gitignore
+├── docker-compose.yml
+├── PROJECT_OVERVIEW.Rmd
+├── backend/
+│   ├── .env
+│   ├── .env.example
+│   ├── requirements.txt
+│   ├── todos.db
+│   ├── uploads/
+│   └── app/
+│       ├── __init__.py
+│       ├── main.py
+│       ├── database.py
+│       ├── models.py
+│       ├── schemas.py
+│       ├── crud.py
+│       ├── security.py
+│       ├── uploads/
+│       └── api/
+│           ├── __init__.py
+│           └── v1/
+│               ├── __init__.py
+│               ├── auth.py
+│               └── todos.py
+├── frontend/
+│   ├── .env.example
+│   ├── index.html
+│   ├── package.json
+│   ├── package-lock.json
+│   ├── dist/                  # build output
+│   ├── node_modules/          # dependencies
+│   └── src/
+│       ├── App.js
+│       ├── App.jsx
+│       ├── main.jsx
+│       ├── styles.css
+│       ├── services/
+│       │   └── todoService.js
+│       └── components/
+│           ├── Header.jsx
+│           ├── TodoList.jsx
+│           ├── TodoItem.jsx
+│           ├── TodoList.js
+│           ├── TodoItem.js
+│           ├── SkeletonLoader.jsx
+│           ├── Dashboard.jsx
+│           ├── InteractiveDashboard.jsx
+│           ├── AdvancedReporting.jsx
+│           ├── AIAssistant.jsx
+│           └── GamificationDashboard.jsx
+└── responsive-todo/
+    ├── index.html
+    ├── style.css
+    └── script.js
+```
+
+---
+
+# 2) Backend Features (FastAPI)
+
+## Core
+
+- FastAPI REST API with versioned routes under `/api/v1`.
+- SQLAlchemy ORM with SQLite persistence.
+- Pydantic schema validation (including enums and pagination response).
+- Auto table creation on startup.
+- Startup compatibility migration for evolving `todos` columns.
+
+## Authentication & Security
+
+- User registration and login endpoints.
+- Password hashing with secure verification.
+- JWT-based authentication.
+- Role support (`admin`, `user`) in user model/schema.
+- CSRF token generation and validation for mutating endpoints.
+- Login rate limiting (attempt window + max attempts).
+
+## Todo Domain
+
+- Full CRUD endpoints.
+- Fields supported:
+  - `title`, `description`, `completed`
+  - `due_date`
+  - `category` (`Work`, `Personal`, `Study`)
+  - `priority` (`High`, `Medium`, `Low`)
+  - `status` (`Todo`, `In Progress`, `Done`)
+  - `attachment_path`
+  - `user_id` ownership
+- Ownership-aware access control (current user scoped operations).
+
+## Query Features
+
+- Search support.
+- Filter support (`completed`, `priority`, `category`, `status`).
+- Sorting support (`date`, `priority`, `status`, direction).
+- Pagination (`page`, `page_size`) with `TodoPage` response.
+
+## Realtime & Files
+
+- WebSocket endpoint for todo update notifications.
+- Broadcast on create/update/delete/upload actions.
+- File upload endpoint for todo attachments.
+- Static file mount for uploads (`/uploads`).
+
+## Middleware / Infra
+
+- CORS configured for localhost + 127.0.0.1 with flexible port regex.
+- Health endpoint at `/`.
+
+---
+
+# 3) Frontend Features (React + Vite)
+
+## App-Level
+
+- Authentication flow (login/register/logout).
+- Session persistence in `localStorage`.
+- Token + CSRF-aware API client.
+- Theme toggle with dark mode persistence.
+
+## Task Workspace
+
+- Create todo with:
+  - title
+  - due date
+  - due time + AM/PM selector
+  - category
+  - priority
+- Update, delete, and toggle completion.
+- Upload file attachment to a todo.
+
+## Filtering & Navigation
+
+- Search bar.
+- Filters for completion, priority, category, status.
+- Sorting by date/priority/status with asc/desc order.
+- Pagination controls.
+
+## Visualization & UX
+
+- Sidebar dashboard navigation.
+- Dashboard pages:
+  - Audit Status (Priority)
+  - Completed vs Pending
+  - Monthly Reports
+  - Advanced Reporting
+  - AI Assistant panel
+  - Gamification Dashboard
+  - Task Workspace
+- Recharts-based reporting views.
+- Kanban mode with drag-and-drop between status columns.
+- List/Kanban switch.
+- Skeleton loader for loading state.
+- Browser notification reminders for due tasks.
+- Responsive layout and gradient-based styling.
+
+## Realtime
+
+- WebSocket subscription to auto-refresh todos on server events.
+
+---
+
+# 4) Additional Standalone UI
+
+`responsive-todo/` contains a separate HTML/CSS/JS responsive todo implementation (independent of the React app).
+
+---
+
+# 5) Environment/Config Notes
+
+- Backend env template: `backend/.env.example`
+- Frontend env template: `frontend/.env.example`
+- API base defaults to same host with backend port `8000`.
+- Docker compose scaffold exists at root (`docker-compose.yml`).
+
+---
+
+# 6) Current Status Summary
+
+- Full-stack Todo project is implemented with authentication, secure API flows, advanced filtering/pagination, file upload, websocket updates, analytics/dashboard modules, and responsive sidebar UI.
+- Frontend production build succeeds.
+- Project contains both the main React/FastAPI app and an additional standalone responsive todo demo.

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Modern Responsive TODO</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="todo-card">
+        <header class="topbar">
+          <div>
+            <h1>TODO Manager</h1>
+            <p>Responsive, modern, and project-ready.</p>
+          </div>
+          <button id="themeToggle" class="ghost-btn" aria-label="Toggle dark mode">🌙 Dark</button>
+        </header>
+
+        <section class="toolbar">
+          <input id="searchInput" type="search" placeholder="Search task name..." />
+          <select id="statusFilter" aria-label="Filter by status">
+            <option value="all">All</option>
+            <option value="completed">Completed</option>
+            <option value="pending">Pending</option>
+          </select>
+        </section>
+
+        <form id="taskForm" class="task-form">
+          <input id="taskInput" type="text" placeholder="Enter task title" required />
+          <input id="dueDateInput" type="date" />
+          <select id="priorityInput" required>
+            <option value="High">High</option>
+            <option value="Medium" selected>Medium</option>
+            <option value="Low">Low</option>
+          </select>
+          <button type="submit" class="primary-btn">Add Task</button>
+        </form>
+
+        <section class="list-wrap">
+          <ul id="taskList" class="task-list"></ul>
+        </section>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
